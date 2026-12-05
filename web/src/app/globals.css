@@ -1,0 +1,40 @@
+/* Hallmark · shape: Directory (/), app screen (/agents/[vault]) · genre: modern-minimal · theme: Console (deal 2/3, seed verifiable-guardrails-trading-agents-851e·87892b23·2026-12-02·r0) · redesign: full · copy: verbatim
+ * hero: Stage (/) · nav: edge-aligned, wordmark and one action · footer: mast, the four layers as a list · imagery: the product, live from the chain · signature: the agent's score as a reading over its last trades, live · console: graphite
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, a dark two-column hero is the category's habit; the right side is the live agent record, not a mock */
+/* Hallmark · dismissed 70 · the done line echoes a real wagmi transaction receipt for the owner's pause, limits and withdrawal */
+/* Hallmark · reworded "How it works" to "Rules set by the owner, enforced by the pool" · 54 names it as an eyebrow over the steps; "How it works" stays as the nav label */
+/* Hallmark · reworded "AI agents are already trading real money, and already being talked out of it. Leash puts the owner's limits inside the trading pool itself, so they hold even when the model doesn't." to "Leash puts the owner's limits inside the trading pool, so they hold when the model doesn't." · 58 names the hero paragraph, which ran to 34 words */
+/* Hallmark · dropped "Agentic markets, with a leash" · 54 names the eyebrow above the hero head */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+.num { font-variant-numeric: tabular-nums slashed-zero; }
+.measured { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+.reading { font-family: var(--font-outlier); font-weight: 400; letter-spacing: -0.04em; line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums slashed-zero; }
+/* one surface cut by 1px seams */
+.panels { color: var(--color-ink); display: grid; gap: var(--rule-hair); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.panels > * { color: var(--color-ink); background: var(--color-paper-2); min-width: 0; }
+/* audit trail: entries on a spine */
+.trail { border-inline-start: var(--rule-hair) solid var(--color-rule-2); }
+.link { text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+.link:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+.link:active { color: var(--color-ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding-inline: var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-weight: 500; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.btn:hover { border-color: var(--color-muted); }
+.btn:active { background: var(--color-paper-3); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn--primary:active { background: var(--color-accent-press); }
+.btn--danger { color: var(--color-bad); border-color: color-mix(in oklab, var(--color-bad) 55%, transparent); background: transparent; }
+.btn--danger:hover { background: var(--color-bad-soft); border-color: var(--color-bad); }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: 1px var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; font-size: var(--text-sm); font-weight: 500; }
+.chip--cool { background: var(--color-cool-soft); color: var(--color-cool); border-color: color-mix(in oklab, var(--color-cool) 40%, transparent); }
+.chip--ok { background: var(--color-ok-soft); color: var(--color-ok); border-color: color-mix(in oklab, var(--color-ok) 40%, transparent); }
+.chip--bad { background: var(--color-bad-soft); color: var(--color-bad); border-color: color-mix(in oklab, var(--color-bad) 40%, transparent); }
+.chip--amber { background: var(--color-accent-soft); color: var(--color-accent); border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+.row-link { transition: background-color var(--dur-short) var(--ease-out); }
+.row-link:hover { background: var(--color-paper-3); }
+.row-link:active { background: var(--color-paper); }

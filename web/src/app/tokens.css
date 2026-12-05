@@ -1,0 +1,31 @@
+/* Console tokens (Hallmark scaffold), mapped onto the names the app's components already use. */
+@theme static {
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
+  --color-accent-hover: oklch(86% 0.13 80); --color-accent-press: oklch(76% 0.15 80);
+  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75); --color-accent-soft: oklch(29% 0.05 80); --color-focus: oklch(82% 0.15 80);
+  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
+  --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150); --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
+  /* the app's own names: amber = a person (owner, the one primary control), cool = an instrument (chain, pool) */
+  --color-bg: var(--color-paper); --color-surface: var(--color-paper-2); --color-surface-2: var(--color-paper-3);
+  --color-line: var(--color-rule); --color-line-2: var(--color-rule-2); --color-fg: var(--color-ink); --color-faint: var(--color-muted);
+  --color-primary: var(--color-accent); --color-on-primary: var(--color-accent-ink);
+  --color-pass: var(--color-ok); --color-fail: var(--color-bad); --color-warn: var(--color-accent);
+  --font-display: var(--font-host), "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: var(--font-atkinson), "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --font-sans: var(--font-body); --font-mono: var(--font-outlier);
+  --radius-card: 10px; --radius-pill: 6px;
+}
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-md: 1rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.03em; --display-weight: 500;
+}

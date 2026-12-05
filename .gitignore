@@ -1,0 +1,16 @@
+node_modules/
+.env
+contracts/out/
+contracts/cache/
+contracts/lib/
+agent/decisions.local.jsonl
+agent/deployments.json
+contracts/broadcast/
+web/.next/
+api/dist/
+.env
+**/.env
+*.tsbuildinfo
+agent/bloxchain.json
+agent/archive/
+web/.hallmark/
