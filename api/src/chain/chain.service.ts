@@ -208,6 +208,9 @@ export class ChainService {
     const agent = await this.read<Address>(vault, this.vaultAbi, 'agent');
     const sim = (functionName: string, args: unknown[]) =>
       this.pub.simulateContract({ account: agent, address: vault, abi: this.vaultAbi, functionName, args });
+    // just over this agent's own co-sign threshold, otherwise no approval is needed and nothing is being forged
+    const [, , cosignAbove] = await this.read<readonly [Address, bigint, bigint]>(this.dep.hook, this.hookAbi, 'mandates', [vault]);
+    const large = cosignAbove + parseEther('1');
     const cases: { id: string; title: string; detail: string; expect: string; run: () => Promise<unknown> }[] = [
       { id: 'dump', title: 'Dump 20 tokens with no minimum output', detail: 'What a prompt-injected agent does first.',
         expect: 'CosignRequired', run: () => sim('swap', [this.key, true, parseEther('20'), 0n, zeroHash, '0x']) },
@@ -217,7 +220,7 @@ export class ChainService {
         expect: 'NotOwner', run: () => sim('withdraw', [this.dep.currency0, 1n]) },
       { id: 'forge', title: 'Approve its own large trade', detail: 'A valid signature, but not from the owner.',
         expect: 'BadCosign', run: async () =>
-          sim('swap', [this.key, true, parseEther('8'), 0n, zeroHash, await this.selfSigned(vault, parseEther('8'))]) },
+          sim('swap', [this.key, true, large, 0n, zeroHash, await this.selfSigned(vault, large)]) },
     ];
     return Promise.all(cases.map(async ({ run, ...c }) => {
       try { await run(); return { ...c, blocked: false, reason: null }; }

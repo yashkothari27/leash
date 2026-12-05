@@ -46,3 +46,6 @@ try {
   console.log(`ALLOWED  co-signed 8-token trade -> ${(await pub.waitForTransactionReceipt({ hash })).status}`);
   await mustFail("replay the same signature", "BadCosign", () => swap([key, true, amount, 0n, id, cosign]));
 } catch (e) { console.log(`co-signed trade failed: ${why(e)}`); process.exitCode = 1; }
+
+// the Hedera client keeps the process alive; everything is awaited by now
+process.exit(process.exitCode ?? 0);

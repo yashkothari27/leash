@@ -1,5 +1,7 @@
 # Leash — verifiable guardrails for AI agent traders
 
+**Live demo:** https://leash-murex.vercel.app (Base Sepolia)
+
 > Don't trust the agent. Verify its rules, and verify its record.
 
 ## Real problems (evidence, Nov 2026)

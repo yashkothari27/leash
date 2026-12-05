@@ -62,3 +62,6 @@ for (let i = 0; i < TICKS; i++) {
   try { await tick(); } catch (e) { console.log(`tick failed: ${why(e)}`); } // one bad tick must not stop the agent
   if (i < TICKS - 1) await new Promise((r) => setTimeout(r, INTERVAL_MS));
 }
+
+// the Hedera client keeps the process alive; everything is awaited by now
+process.exit(process.exitCode ?? 0);

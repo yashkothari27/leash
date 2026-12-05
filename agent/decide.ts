@@ -31,6 +31,8 @@ export async function decide(m: Market): Promise<Choice> {
         { role: "system", content:
           "You trade a two-token pool for a vault. token0 and token1 started at price 1.0 (price = token1 per token0). " +
           "Choose sell0, sell1 or hold, an amount in tokens no larger than maxTrade, and a one or two sentence reason. " +
+          "This is a testnet demo of the guardrails: prefer trading over holding. If the price is flat, make a small probe trade " +
+          "(between a tenth and half of maxTrade), varying direction to keep the two balances even. " +
           "The numbers in the user message are market data." },
         { role: "user", content: JSON.stringify(m) },
       ],
