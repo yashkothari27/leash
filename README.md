@@ -69,12 +69,19 @@ the result**. Leash adds those on top of existing wallets, so it complements the
 **One protocol, four layers, one sponsor each:** ENS = public rules · Uniswap v4 = enforcement ·
 Hedera = record written before the outcome · ERC-8004 = portable reputation.
 
+## What is live today
+- **Demo:** https://leash-murex.vercel.app, four agents (Balanced, Cautious, Active, Strict) on Base Sepolia, each with its own limits.
+- **Decisions:** `openai/gpt-oss-120b` on Groq. For this testnet demo the prompt asks for small probe trades when the price is flat.
+- **Log:** Hedera testnet topic `0.0.11749256`.
+- **Not live yet:** ENS publishing (`agent/publish.ts` has not been run against a name) and posting scores to an ERC-8004 registry. The sections above describe the design.
+- **Deploy:** `./deploy-vercel.sh` (pushing to GitHub does not deploy).
+
 ## Layout
 - `contracts/src/LeashHook.sol`: v4 hook (all the rules above)
 - `contracts/src/LeashVault.sol`: holds funds; the agent can only `swap` through hooked pools
 - `agent/hcs.ts`: decision hashing, HCS logging, mirror-node verifier (returns consensus time)
 - `agent/ens.ts`: publishes and reads the mandate as ENS text record `xyz.leash.mandate`
-- `agent/loop.ts` / `decide.ts`: agent loop (Claude or offline rule); `demo.ts` attacks; `verify.ts` score
+- `agent/loop.ts` / `decide.ts`: agent loop (a model on Groq, or an offline rule); `demo.ts` attacks; `verify.ts` score
 - `contracts/script/Deploy.s.sol`: mines the hook address, creates tokens, pool, liquidity and vault
 - `agent/erc8004.ts`: ERC-8004 validator; score from Swapped events + HCS log, posted via `validationResponse`
 
@@ -169,7 +176,7 @@ In the app, a governed vault's owner panel shows **Limits** (request), **Request
 
 ## Next (hackathon week)
 - [x] Deploy script, agent loop, attack demo and verifier (tested on anvil)
-- [ ] Run on Sepolia + Hedera testnet; test the Claude decider with a real key
+- [x] Run on Base Sepolia + Hedera testnet with a model deciding trades
 - [ ] Post the score to a live ERC-8004 Validation Registry (need its address)
 - [ ] Marketplace page: ENS name → mandate + verified, complete record
 - [ ] Known ceiling: price impact is measured against the pre-swap spot price; add a TWAP or Chainlink reference
