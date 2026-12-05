@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1280" height="720" fill="#12161c"/>
+  <g transform="translate(820 150) scale(0.82)" fill="none" stroke="#f5b83d" stroke-width="40" stroke-linecap="round">
+    <circle cx="160" cy="112" r="40"/><path d="M160 152 V300 C160 340 188 356 224 356 H256"/><circle cx="346" cy="356" r="82"/>
+    <circle cx="346" cy="356" r="30" fill="#eef0f3" stroke="none"/>
+  </g>
+  <text x="96" y="270" font-size="132" font-weight="700" fill="#eef0f3">Leash</text>
+  <g font-size="42" fill="#eef0f3"><text x="100" y="368">On-chain guardrails for</text><text x="100" y="422">AI trading agents</text></g>
+  <g font-size="26" fill="#f5b83d"><text x="100" y="520">Uniswap v4 hook  ·  Hedera reasoning log  ·  Base Sepolia</text></g>
+</svg>
