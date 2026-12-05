@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const layers = [
-  { term: "Rules", value: "Published on ENS" },
+  { term: "Rules", value: "Readable on chain" },
   { term: "Enforcement", value: "A Uniswap v4 hook" },
   { term: "Reasoning", value: "Logged on Hedera" },
-  { term: "Reputation", value: "ERC-8004" },
+  { term: "Score", value: "Recomputable" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
