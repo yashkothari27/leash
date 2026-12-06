@@ -1,9 +1,9 @@
 // The mandate is published as an ENS text record on the agent's subname, so anyone
 // (a user, a marketplace, another agent) can read what an agent may do before trusting it.
-import { createPublicClient, createWalletClient, http, namehash, type Address } from "viem";
+import { createPublicClient, createWalletClient, http, toHex, type Address } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { mainnet, sepolia } from "viem/chains";
-import { normalize } from "viem/ens";
+import { normalize, packetToBytes } from "viem/ens";
 
 export type Mandate = {
   vault: Address; // LeashVault holding the funds
@@ -15,9 +15,10 @@ export type Mandate = {
 
 export const MANDATE_KEY = "xyz.leash.mandate";
 
+// ENSv2 PermissionedResolver: setText takes the DNS-encoded name, not the namehash.
 const resolverAbi = [
   { name: "setText", type: "function", stateMutability: "nonpayable",
-    inputs: [{ name: "node", type: "bytes32" }, { name: "key", type: "string" }, { name: "value", type: "string" }], outputs: [] },
+    inputs: [{ name: "name", type: "bytes" }, { name: "key", type: "string" }, { name: "value", type: "string" }], outputs: [] },
 ] as const;
 
 // ENS lives on Ethereum L1 even when the vault trades on Base: Sepolia ENS for testnets, mainnet ENS for production.
@@ -26,12 +27,12 @@ const ensRpc = process.env.ENS_RPC ?? (ensChain === sepolia ? process.env.SEPOLI
 export const publicClient = createPublicClient({ chain: ensChain, transport: http(ensRpc) });
 
 export async function publishMandate(name: string, m: Mandate) {
-  const account = privateKeyToAccount(process.env.OWNER_PRIVATE_KEY as `0x${string}`);
+  const account = privateKeyToAccount(`0x${process.env.OWNER_PRIVATE_KEY!.replace(/^0x/, "")}`);
   const wallet = createWalletClient({ account, chain: ensChain, transport: http(ensRpc) });
   const resolver = await publicClient.getEnsResolver({ name: normalize(name) });
   return wallet.writeContract({
     address: resolver, abi: resolverAbi, functionName: "setText",
-    args: [namehash(normalize(name)), MANDATE_KEY, JSON.stringify(m)],
+    args: [toHex(packetToBytes(normalize(name))), MANDATE_KEY, JSON.stringify(m)],
   });
 }
 

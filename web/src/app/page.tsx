@@ -7,7 +7,7 @@ import { chainName } from "@/lib/chains";
 import { ErrorPanel, Meter, Score, Skeleton } from "@/components/ui";
 
 const steps = [
-  { title: "The owner sets the rules", body: "Daily cap, allowed pools, maximum price impact and a co-sign threshold, stored on chain for anyone to read." },
+  { title: "The owner sets the rules", body: "Daily cap, allowed pools, maximum price impact and a co-sign threshold, published on ENS (leashguard.eth) for anyone to read." },
   { title: "The pool enforces them", body: "A Uniswap v4 hook checks every swap. A prompt-injected agent can't loosen the limits, route around them or withdraw funds." },
   { title: "Reasoning is logged first", body: "Each trade carries the fingerprint of reasoning logged on Hedera before it ran. The score counts only those trades." },
 ];
