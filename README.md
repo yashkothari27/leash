@@ -74,7 +74,7 @@ Hedera = record written before the outcome · ERC-8004 = portable reputation.
 - **Decisions:** `openai/gpt-oss-120b` on Groq. For this testnet demo the prompt asks for small probe trades when the price is flat.
 - **Log:** Hedera testnet topic `0.0.11749256`.
 - **Live on Base Sepolia:** ERC-8004. All four agents are registered in the Identity Registry, and Leash posts each one's score with `validationResponse` (see the ERC-8004 card on each agent page, or `web/public/validation/index.json`).
-- **Live on Sepolia ENS:** the Balanced vault's mandate is the `xyz.leash.mandate` text record on `leashguard.eth` (ENSv2 name with its own PermissionedResolver at `0x0CDC5C05cc5cb797921cdcC7399803731014D333`). Read it with `getEnsText({ name: "leashguard.eth", key: "xyz.leash.mandate" })`.
+- **Live on Sepolia ENS:** each agent's mandate is the `xyz.leash.mandate` text record on its own name: `balancedleash.eth`, `cautiousleash.eth`, `activeleash.eth`, `strictleash.eth` (ENSv2 names on a PermissionedResolver at `0x0CDC5C05cc5cb797921cdcC7399803731014D333`). Read with `getEnsText({ name: "strictleash.eth", key: "xyz.leash.mandate" })`.
 - **Deploy:** `./deploy-vercel.sh` (pushing to GitHub does not deploy).
 
 ## Layout
