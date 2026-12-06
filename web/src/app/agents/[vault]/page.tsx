@@ -6,6 +6,7 @@ import { ArrowLeft, CheckCircle, Clock, Question, XCircle } from "@phosphor-icon
 import { api, ApiError, type AgentDetail, type Trade } from "@/lib/api";
 import { amount, date, relative, short } from "@/lib/format";
 import { addressUrl, chainName, txUrl } from "@/lib/chains";
+import validation from "../../../../public/validation/index.json";
 import { AttackPanel } from "@/components/attack-panel";
 import { OwnerControls } from "@/components/owner-controls";
 import { Card, ErrorPanel, LogSourceNote, Meter, Score, Skeleton } from "@/components/ui";
@@ -100,6 +101,8 @@ async function Detail({ params }: { params: PageProps<"/agents/[vault]">["params
         <AttackPanel vault={a.vault} />
       </Card>
 
+      <Erc8004 vault={a.vault} chainId={a.chainId} />
+
       <Card title="Trade record" action={<span className="num text-sm text-muted">{a.committed} of {a.total} verified</span>}>
         <div className="space-y-4">
           <LogSourceNote source={a.logSource} />
@@ -107,6 +110,28 @@ async function Detail({ params }: { params: PageProps<"/agents/[vault]">["params
         </div>
       </Card>
     </div>
+  );
+}
+
+/** The score as posted to the ERC-8004 Validation Registry by an independent validator wallet (agent/erc8004.run.ts). */
+function Erc8004({ vault, chainId }: { vault: string; chainId: number }) {
+  const v = validation.agents.find((x) => x.vault.toLowerCase() === vault.toLowerCase());
+  if (!v) return null;
+  const link = (label: string, href: string | null) => href ? <a href={href} className="link" target="_blank" rel="noreferrer">{label}</a> : null;
+  return (
+    <Card title="ERC-8004 reputation">
+      <p className="text-muted">
+        This agent is registered as ERC-8004 agent <span className="measured text-fg">#{v.agentId}</span>. An independent validator
+        recomputed its score from the public trades and the Hedera log, and posted <span className="measured text-fg">{v.score} / 100</span> to the
+        Validation Registry. Anyone can redo the calculation from the report.
+      </p>
+      <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {link("Validation transaction", txUrl(chainId, v.responseTx))}
+        {link("Registration transaction", txUrl(chainId, v.registerTx))}
+        {link("Report", v.responseURI)}
+        {link("Validator", addressUrl(chainId, validation.validator))}
+      </p>
+    </Card>
   );
 }
 

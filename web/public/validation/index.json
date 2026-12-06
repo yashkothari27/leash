@@ -1,0 +1,51 @@
+{
+  "identityRegistry": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+  "validationRegistry": "0x8004Cb1BF31DAf7788923b405b754f57acEB4272",
+  "validator": "0xb67E1173CfD56e06E3E1eC7690944d65933ADd0c",
+  "agents": [
+    {
+      "name": "Balanced",
+      "vault": "0xe6f758EC92df19A60B9Af2b89ef146c463737A25",
+      "agentId": "11128",
+      "score": 100,
+      "reportHash": "0x93eaa4098b5b0af11f0db9363babe81b78f863d974ce537e0855af2947e583b4",
+      "responseURI": "https://leash-murex.vercel.app/validation/0xe6f758EC92df19A60B9Af2b89ef146c463737A25.json",
+      "registerTx": "0x7fea9a38b2271ccd53e58d3a949e0d82d2ab97c75a6e0288b8bc8e5933d4ddcd",
+      "requestTx": "0x817313a0e6e9f053ac299942e9b9afccdd42835acb3510b188db39665ccfc45f",
+      "responseTx": "0xea53701423f6e498a0e139abb113996735ee5f2e174f72cfab94248c67e8edd1"
+    },
+    {
+      "name": "Cautious",
+      "vault": "0x8df4EAb7acc7e7B13eF488B3FED298b36d6Bd22b",
+      "agentId": "11129",
+      "score": 100,
+      "reportHash": "0x5a81a8ecc34c398d640cfb6d33988c84ced84994d003b9db427fde0bb9f8be29",
+      "responseURI": "https://leash-murex.vercel.app/validation/0x8df4EAb7acc7e7B13eF488B3FED298b36d6Bd22b.json",
+      "registerTx": "0x50176eb49b1c8f53f8391828ccb07470ea80d9d1e5d87c7c45a7036927a2d134",
+      "requestTx": "0x4d85b179083a5c73d7e288e60c2bfcd3b8de2917d8dd3762dadc0ff98e39be3a",
+      "responseTx": "0x8ae7f35eebeb2c65e5ca55906f2ff719928f84d8e67c9b0e10ae9f769543899c"
+    },
+    {
+      "name": "Active",
+      "vault": "0x018a46df01ED15bB4CB635f5cb2969ef20273867",
+      "agentId": "11130",
+      "score": 100,
+      "reportHash": "0x89b7a0bf1f1d822b3ff33e5b89f753057dbc9bcbad8ad750bebec4ce72c75471",
+      "responseURI": "https://leash-murex.vercel.app/validation/0x018a46df01ED15bB4CB635f5cb2969ef20273867.json",
+      "registerTx": "0x06920d2c7c7737b990085afb471232c4934ef869a11e61806cb9a79d01e932e5",
+      "requestTx": "0x664c54e955c952f67db1b332826b0e4090de53ed8dcc2390343c0ce2f1abf8e7",
+      "responseTx": "0xb3e96af0b411a92a166d6619c8621c393d731e764d14e88a18bbbfa6a7673381"
+    },
+    {
+      "name": "Strict",
+      "vault": "0x4Cf2649EE073265c27Adc037fD6920bdf69832bD",
+      "agentId": "11131",
+      "score": 100,
+      "reportHash": "0x99e0ba0c9aff3085e5dbe8b88a3b28b4b8e3cb01bf4e4eaf9eece3da25dd3187",
+      "responseURI": "https://leash-murex.vercel.app/validation/0x4Cf2649EE073265c27Adc037fD6920bdf69832bD.json",
+      "registerTx": "0x13cabc9c17668252b68836b505b8dca7e6469af6e3945ba99c93d8975600825e",
+      "requestTx": "0x1bb7a08941d716e37def6713c578c96fa77ed96915e152b5b83d7c5b02641ec3",
+      "responseTx": "0x3450bcab0c901ccd15c44aaca8a09957319143e0ae3093402c2e1e14747e98a8"
+    }
+  ]
+}
