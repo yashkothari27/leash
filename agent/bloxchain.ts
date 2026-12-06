@@ -69,8 +69,8 @@ const dep = existsSync(new URL(DEP, import.meta.url)) ? read(DEP) : undefined;
 const stack = dep?.chainId === chainId ? dep : undefined;
 
 const walletOf = (a: PrivateKeyAccount) => createWalletClient({ account: a, chain, transport });
-const gc = (a: PrivateKeyAccount, acct: Address) => new GuardController(pub, walletOf(a), acct, chain);
-const rbac = (a: PrivateKeyAccount, acct: Address) => new RuntimeRBAC(pub, walletOf(a), acct, chain);
+const gc = (a: PrivateKeyAccount, acct: Address) => new GuardController(pub as never, walletOf(a) as never, acct, chain);
+const rbac = (a: PrivateKeyAccount, acct: Address) => new RuntimeRBAC(pub as never, walletOf(a) as never, acct, chain);
 
 // --- the vault functions the account governs (signatures read off the vault ABI) ---
 const sig = (name: string) => toFunctionSignature(getAbiItem({ abi: vaultAbi, name }) as AbiFunction);
