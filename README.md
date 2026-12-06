@@ -73,7 +73,8 @@ Hedera = record written before the outcome · ERC-8004 = portable reputation.
 - **Demo:** https://leash-murex.vercel.app, four agents (Balanced, Cautious, Active, Strict) on Base Sepolia, each with its own limits.
 - **Decisions:** `openai/gpt-oss-120b` on Groq. For this testnet demo the prompt asks for small probe trades when the price is flat.
 - **Log:** Hedera testnet topic `0.0.11749256`.
-- **Not live yet:** ENS publishing (`agent/publish.ts` has not been run against a name) and posting scores to an ERC-8004 registry. The sections above describe the design.
+- **Live on Base Sepolia:** ERC-8004. All four agents are registered in the Identity Registry, and Leash posts each one's score with `validationResponse` (see the ERC-8004 card on each agent page, or `web/public/validation/index.json`).
+- **Not live yet:** ENS publishing. The name `leashguard.eth` is registered on Sepolia, but the `setText` for the mandate record still reverts on the ENSv2 resolver, so `agent/publish.ts` has not succeeded. The sections above describe the design.
 - **Deploy:** `./deploy-vercel.sh` (pushing to GitHub does not deploy).
 
 ## Layout
