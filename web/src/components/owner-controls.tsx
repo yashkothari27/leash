@@ -53,7 +53,8 @@ export function OwnerControls(p: Props) {
   const { address, chainId, status } = useConnection();
   const switchChain = useSwitchChain();
   const code = useBytecode({ address: p.owner, chainId: p.chainId as (typeof wagmiConfig)["chains"][number]["id"] });
-  const governed = !!code.data && code.data !== "0x";
+  // an EOA with an EIP-7702 delegation (0xef0100 + address) has code but is not a contract account
+  const governed = !!code.data && code.data !== "0x" && !code.data.startsWith("0xef0100");
 
   if (status !== "connected") {
     return <Note>Connect the owner&apos;s wallet to pause the agent, change its limits or withdraw funds. The owner is <Mono>{short(p.owner)}</Mono>.</Note>;
